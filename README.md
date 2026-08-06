@@ -22,7 +22,46 @@ The program performs the following steps:
 
 ### 1. Download the project
 
-Download this repository as a ZIP file (or clone it using Git), then extract the ZIP to a folder on your computer.
+You can either:
+
+**Option 1 – Download as a ZIP (Recommended for beginners)**
+
+* Click the green **Code** button on the GitHub repository.
+* Click **Download ZIP**.
+* Extract the ZIP file to a folder on your computer.
+
+**Option 2 – Clone with Git**
+
+If you have Git installed, open a terminal or Command Prompt and run:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+```
+
+Then navigate into the project folder:
+
+```bash
+cd YOUR_REPOSITORY
+```
+
+### Opening a terminal in the project folder
+
+**Windows**
+
+* Open the project folder in File Explorer.
+* Right-click inside the folder and select **Open in Terminal** (or **Open PowerShell window here** on older versions of Windows).
+
+**Linux**
+
+* Open the project folder in your file manager.
+* Right-click inside the folder and select **Open Terminal Here**.
+
+**macOS**
+
+* Open Terminal and navigate to the project folder using the `cd` command, or enable **New Terminal at Folder** in Finder services.
+
+Once your terminal is inside the project folder, continue with the installation steps below.
+
 
 ### 2. Install the required libraries
 
