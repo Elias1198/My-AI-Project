@@ -35,13 +35,13 @@ You can either:
 If you have Git installed, open a terminal or Command Prompt and run:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git clone https://github.com/Elias1198/My-AI-Project.git
 ```
 
 Then navigate into the project folder:
 
 ```bash
-cd YOUR_REPOSITORY
+cd your_folder
 ```
 
 ### Opening a terminal in the project folder
