@@ -1,136 +1,57 @@
 # NutritionAI
 
-NutritionAI is a computer vision project that estimates the nutritional content of a meal from a single image. The model is trained using the Nutrition5k dataset and predicts several nutritional values, including calories, mass, fat, carbohydrates, and protein.
+A PyTorch computer vision model that estimates the nutritional content of a meal from a single image. The model is trained on the Nutrition5k dataset and predicts calories, mass, fat, carbohydrates, and protein using a MobileNetV3-Small neural network.
 
-## Features
+Example Prediction: https://files.catbox.moe/4gfdf0.jpg
 
-* Predicts:
+## The Algorithm
 
-  * Calories
-  * Total Mass (g)
-  * Fat (g)
-  * Carbohydrates (g)
-  * Protein (g)
-* Built with PyTorch
-* Uses MobileNetV3-Small as the neural network architecture
-* Trained on the Nutrition5k dataset
-* Designed to run efficiently on embedded devices such as the NVIDIA Jetson Orin
+NutritionAI is built using PyTorch and the MobileNetV3-Small neural network architecture. The model was trained using the Nutrition5k dataset, which contains food images paired with nutritional information.
 
----
+Before training, the dataset was preprocessed by extracting RGB images from the provided pickle file and matching each image with its corresponding nutritional data using the dish ID. These image-label pairs were then stored in a CSV file and loaded using a custom PyTorch `Dataset`.
 
-## Dataset
+The training process consists of the following steps:
 
-This project uses the **Nutrition5k** dataset developed by Google Research.
+* Images are resized to 128×128 pixels.
+* Images are converted into PyTorch tensors.
+* The dataset is split into training, validation, and testing sets.
+* Nutrition values (calories, mass, fat, carbohydrates, and protein) are normalized before training.
+* MobileNetV3-Small is trained using Mean Absolute Error (L1 Loss) and the AdamW optimizer.
+* The trained model is saved as a `.pt` file for inference on other devices such as the NVIDIA Jetson Orin.
 
-The dataset contains thousands of real meal images paired with nutritional information, including:
+The model predicts five numerical outputs:
 
-* Calories
-* Mass
-* Fat
-* Carbohydrates
-* Protein
+* Calories (kcal)
+* Mass (g)
+* Fat (g)
+* Carbohydrates (g)
+* Protein (g)
 
-The dataset is **not included** in this repository.
+## Running this project
 
-Dataset:
-https://github.com/google-research-datasets/Nutrition5k
-
----
-
-## Project Structure
-
-```text
-.
-├── images/                 # Extracted training images (not included)
-├── training_data.csv        # Generated training labels
-├── train.py                 # Model training
-├── infer.py                 # Run predictions
-├── nutrition_model.pt       # Trained model
-├── requirements.txt
-└── README.md
-```
-
----
-
-## Installation
-
-Clone the repository:
+1. Clone the repository.
 
 ```bash
-git clone https://github.com/USERNAME/NutritionAI.git
+git clone https://github.com/yourusername/NutritionAI.git
 cd NutritionAI
 ```
 
-Install the required packages:
+2. Install the required Python packages.
 
 ```bash
-pip install -r requirements.txt
+pip install torch torchvision pandas pillow openpyxl
 ```
 
----
+3. Download the Nutrition5k dataset from the official repository and extract the RGB images from `dish_images.pkl`.
 
-## Training
+4. Generate the `training_data.csv` file by matching image filenames with the nutrition information contained in `dishes.xlsx`.
 
-1. Download the Nutrition5k dataset.
-2. Extract the RGB images from `dish_images.pkl`.
-3. Generate `training_data.csv`.
-4. Run:
+5. Train the model.
 
 ```bash
 python train.py
 ```
 
-The trained model will be saved as:
+6. After training completes, the model will be saved as `nutrition_model.pt` and can be loaded for inference.
 
-```text
-nutrition_model.pt
-```
-
----
-
-## Running Inference
-
-```bash
-python infer.py --image example.jpg
-```
-
-Example output:
-
-```text
-Calories:      412 kcal
-Mass:          285 g
-Fat:           17.4 g
-Carbohydrates: 36.1 g
-Protein:       28.7 g
-```
-
----
-
-## Model
-
-* Architecture: MobileNetV3-Small
-* Framework: PyTorch
-* Loss Function: Mean Absolute Error (L1 Loss)
-* Input Resolution: 128 × 128 pixels
-
----
-
-## Future Improvements
-
-* Ingredient recognition
-* Portion size estimation
-* Better generalization to restaurant meals
-* Mobile application
-* Real-time camera inference
-
----
-
-## Disclaimer
-
-This model provides nutritional estimates based on visual appearance only. Predictions are approximations and should not be considered a substitute for professional nutritional analysis.
-
----
-
-## License
-
-This project is intended for educational purposes.
+[View a video explanation here](video link)
