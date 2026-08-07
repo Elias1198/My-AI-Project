@@ -2,7 +2,7 @@
 
 A computer vision project that uses a YOLO object detection model to identify food items in an image and retrieves calorie information for each detected food using the USDA FoodData Central API.
 
-Example Prediction: https://files.catbox.moe/4gfdf0.jpg
+View an [example image](https://files.catbox.moe/4gfdf0.jpg)
 
 ## The Algorithm
 
@@ -128,4 +128,4 @@ python3 detect_food.py pizza.jpg
 
 The annotated image containing the detected food items will be saved automatically in the `runs/detect/` directory.
 
-[View a video explanation here](video link)
+[View a video explanation here](https://files.catbox.moe/wbo55b.mp4)
